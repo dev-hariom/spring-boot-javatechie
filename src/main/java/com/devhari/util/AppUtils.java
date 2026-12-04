@@ -4,11 +4,14 @@ import com.devhari.dto.CourseRequestDTO;
 import com.devhari.dto.CourseResponseDTO;
 import com.devhari.dto.CourseType;
 import com.devhari.entity.CourseEntity;
+import com.devhari.exception.BusinessException;
 import org.springframework.context.annotation.Configuration;
 import tools.jackson.databind.ObjectMapper;
 
 import java.text.SimpleDateFormat;
+import java.util.Arrays;
 import java.util.Date;
+import java.util.List;
 
 @Configuration
 public class AppUtils {
@@ -46,5 +49,12 @@ public class AppUtils {
 
     public static String getDateString(Date date){
         return new SimpleDateFormat("dd-MM-yyyy").format(date);
+    }
+
+    public static void validatePromoCode(String promoCode){
+        List<String> promoCodeList = Arrays.asList("adfbba232","ouljh762","868cdho");
+        if(!promoCodeList.contains(promoCode)){
+            throw new BusinessException("Invalid Promo Code");
+        }
     }
 }
